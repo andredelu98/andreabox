@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -)",
+      "Bash(node --check app.js)",
+      "Bash(node -e \"console.log\\(Buffer.from\\('393488180247'\\).toString\\('base64'\\)\\)\")"
+    ]
+  }
+}
