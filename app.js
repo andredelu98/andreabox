@@ -310,38 +310,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Messaggio WhatsApp ---------- */
 
-  // Solo simboli Unicode sicuri (★ • ✓ —): niente emoji a 4 byte.
+  // Poche emoji essenziali; il link usa api.whatsapp.com (vedi whatsappUrl).
   const buildMessage = () => {
     const meal = selectedMeal();
     const code = normalizeCode(els.voucher.value);
     const notes = els.notes.value.trim();
 
-    let voucherLine;
-    if (verifiedHolder)
-      voucherLine = `${code} ✓ verificato (cointestato a ${verifiedHolder})`;
-    else if (code) voucherLine = `${code} (non verificato)`;
-    else voucherLine = "nessun codice inserito";
-
     const lines = [
-      "★ *Nuova prenotazione AndreaBox®* ★",
+      "🎁 *Nuova prenotazione AndreaBox®*",
       "_Edizione Limitata — Natale 2026_",
       "",
       `• *Nome:* ${els.name.value.trim()}`,
-      `• *Buono:* ${voucherLine}`,
-      "",
-      `• *Ristorante:* ${els.restaurant.value.trim()}`,
-      `• *Persone:* ${selectedGuestsLabel()}`,
-      `• *Esperienza:* ${meal}`,
-      `• *Data:* ${formatDateIT(els.date.value)}`,
-      `• *Orario:* ${els.time.value}`,
     ];
-    if (notes) lines.push("", `• *Note:* ${notes}`);
+    if (code) lines.push(`• *Buono:* ${code}`);
     lines.push(
       "",
-      "✓ Dichiaro solennemente di NON tentare di pagare alla cassa di nascosto.",
-      "",
-      "Grazie Andrea! ★",
+      `📍 *Ristorante:* ${els.restaurant.value.trim()}`,
+      `👥 *Persone:* ${selectedGuestsLabel()}`,
+      `🍽️ *Esperienza:* ${meal}`,
+      `📅 *Data:* ${formatDateIT(els.date.value)}`,
+      `⏰ *Orario:* ${els.time.value}`,
     );
+    if (notes) lines.push("", `• *Note:* ${notes}`);
+    lines.push("", "Grazie Andrea! ★");
     return lines.join("\n");
   };
 
